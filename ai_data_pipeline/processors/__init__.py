@@ -171,7 +171,7 @@ def deduplicate(items, threshold=0.85, backend="local", **kwargs):
     # Try embedding; fall back to keeping all items if unavailable
     try:
         vecs = embed(texts, backend=backend, **kwargs)
-    except (ImportError, RuntimeError, ModuleNotFoundError):
+    except (ImportError, RuntimeError):
         print("[dedup] Embedding backend unavailable — skipping semantic dedup, keeping all items")
         return items
 

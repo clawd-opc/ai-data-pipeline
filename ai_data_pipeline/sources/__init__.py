@@ -2,6 +2,8 @@
 
 import datetime
 
+from .file_source import csv_fetch, json_fetch, text_fetch  # noqa: F401
+
 try:
     import feedparser
     HAS_FEEDPARSER = True

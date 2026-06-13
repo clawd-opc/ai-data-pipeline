@@ -43,12 +43,16 @@ def embed(texts, backend="local", **kwargs):
         raise ValueError(f"Unknown backend: {backend}. Choose from: {BACKENDS}")
 
 
-def _embed_local(texts):
-    from sentence_transformers import SentenceTransformer
+_local_model = None
 
-    model_name = os.environ.get("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
-    model = SentenceTransformer(model_name)
-    vecs = model.encode(texts, normalize_embeddings=True)
+
+def _embed_local(texts):
+    global _local_model
+    if _local_model is None:
+        from sentence_transformers import SentenceTransformer
+        model_name = os.environ.get("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+        _local_model = SentenceTransformer(model_name)
+    vecs = _local_model.encode(texts, normalize_embeddings=True)
     return [v.tolist() for v in vecs]
 
 

@@ -18,9 +18,20 @@ def csv_fetch(path):
         reader = csv.DictReader(f)
         items = []
         for row in reader:
+            # Pick the real text field — don't JSON-dump the whole row
+            text = row.get("text", row.get("content", row.get("description", "")))
+            if not text:
+                # Fallback: use first long-enough column
+                for val in row.values():
+                    if val and len(str(val)) > 20:
+                        text = str(val)
+                        break
+            if not text:
+                text = json.dumps(row, ensure_ascii=False)
+
             items.append({
                 "title": _pick_title(row),
-                "text": json.dumps(row, ensure_ascii=False),
+                "text": text,
                 "source_file": path,
                 "source_type": "csv",
                 "raw": row,

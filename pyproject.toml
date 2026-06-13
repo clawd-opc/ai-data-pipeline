@@ -22,7 +22,6 @@ classifiers = [
 
 [project.optional-dependencies]
 local = ["sentence-transformers>=2"]
-openai = ["numpy"]
 dev = ["pytest>=7"]
 
 [project.urls]

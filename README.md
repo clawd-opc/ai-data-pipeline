@@ -117,6 +117,9 @@ name,text
 
 没有 OpenAI key？分类和提取退回到规则模式——基于关键词和文本特征。
 
+> ⚠️ 规则模式下关键词提取基于词频统计，**中文关键词质量有限**（无分词器，整句短语可能被当成一个词）。
+> 建议生产环境接 API 或用 `pip install jieba` 改善中文分词。
+
 装 `sentence-transformers`（`pip install sentence-transformers`）后，语义去重走本地模型，所有数据不出你服务器。
 
 接了 API 就升级到完整 AI 模式——GPT-4.1-mini 做分类和提取，OpenAI embedding 做去重。
