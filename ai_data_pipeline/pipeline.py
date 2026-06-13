@@ -61,7 +61,13 @@ class Pipeline:
 
         # === 2. Process ===
         for proc_fn, args, kwargs in self.processors:
-            items = proc_fn(items, *args, **kwargs)
+            result = proc_fn(items, *args, **kwargs)
+            if not isinstance(result, list):
+                raise TypeError(
+                    f"Processor {proc_fn.__name__} must return a list, "
+                    f"got {type(result).__name__}"
+                )
+            items = result
 
         self.stats["items_after_processing"] = len(items)
 
