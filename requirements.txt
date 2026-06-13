@@ -1,0 +1,6 @@
+# Core
+feedparser>=6
+numpy>=1.24
+
+# Optional: local embedding (downloads ~90MB model on first use)
+# sentence-transformers>=2
